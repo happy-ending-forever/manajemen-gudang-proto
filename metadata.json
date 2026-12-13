@@ -1,0 +1,6 @@
+{
+  "name": "NiagaPaket",
+  "description": "Dashboard manajemen paket produk dan penjualan bisnis dengan analitik pendapatan dan data terstruktur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
