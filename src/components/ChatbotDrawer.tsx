@@ -163,7 +163,10 @@ export function ChatbotDrawer({ isOpen, snapshot, onClose }: ChatbotDrawerProps)
         if (data?.code === 'MISSING_API_KEY') {
           setMissingKey(true);
         }
-        setErrorMsg(data?.error || 'Terjadi kendala saat menghubungi model OpenRouter.');
+        setErrorMsg(
+          data?.error ||
+            `Terjadi kendala saat menghubungi model OpenRouter (HTTP ${response.status}).`
+        );
         return;
       }
 
@@ -350,7 +353,7 @@ export function ChatbotDrawer({ isOpen, snapshot, onClose }: ChatbotDrawerProps)
               <p className="leading-relaxed text-red-700">{errorMsg}</p>
               {missingKey && (
                 <p className="leading-relaxed text-red-700">
-                  Buka panel <strong>Secrets</strong> di AI Studio, tambahkan variabel <code className="font-mono bg-red-100 px-1 py-0.5 rounded">OPENROUTER_API_KEY</code> dengan kunci OpenRouter kamu, lalu kirim ulang pertanyaanmu.
+                  Tambahkan variabel <code className="font-mono bg-red-100 px-1 py-0.5 rounded">OPENROUTER_API_KEY</code> di panel <strong>Secrets</strong> AI Studio (atau di <strong>Settings &rarr; Environment Variables</strong> Vercel lalu <strong>Redeploy</strong>).
                 </p>
               )}
             </div>
